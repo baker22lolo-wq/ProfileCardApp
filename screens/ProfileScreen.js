@@ -1,16 +1,31 @@
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet, Pressable } from 'react-native';
 import { useState } from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS, SPACING, RADII, FONTS } from '../theme';
+
 export default function ProfileScreen() {
 const [theme, setTheme] = useState('light');
 const currentTheme = COLORS[theme];
+const toggleTheme = () => {
+setTheme(theme === 'light' ? 'dark' : 'light');
+};
 return (
 <View style={[styles.container, { backgroundColor: currentTheme.bg }]}>
+{/* Theme Toggle Button */ }
+<Pressable
+style={({ pressed }) => [
+styles.likeButton,
+{ backgroundColor: pressed ? '#e63946' : '#ff6b6b' }
+]}
+onPress={() => console.log('Profile Liked!')}
+>
+<Ionicons name="heart" size={24} color="#fff" />
+<Text style={styles.likeText}>Like</Text>
+</Pressable>
+{/* Profile Card */ }
 <View style={[
 styles.card,
 { backgroundColor: currentTheme.card }
-
 ]}>
 <Ionicons
 name="person-circle-outline"
@@ -33,6 +48,13 @@ flex: 1,
 justifyContent: 'center',
 alignItems: 'center',
 },
+themeToggle: {
+
+position: 'absolute',
+top: 50,
+right: 20,
+padding: SPACING.sm,
+},
 card: {
 width: '85%',
 borderRadius: RADII.md,
@@ -53,9 +75,22 @@ marginTop: SPACING.md,
 },
 role: {
 fontFamily: FONTS.regular,
-
 fontSize: 16,
 marginTop: SPACING.sm,
 opacity: 0.7,
+},
+likeButton: {
+flexDirection: 'row',
+alignItems: 'center',
+paddingVertical: SPACING.sm,
+paddingHorizontal: SPACING.lg,
+borderRadius: 50,
+marginTop: SPACING.md,
+},
+likeText: {
+color: '#fff',
+fontFamily: FONTS.bold,
+fontSize: 16,
+marginLeft: SPACING.sm,
 },
 });
